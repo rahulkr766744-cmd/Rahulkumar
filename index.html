@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="CSAB College and Branch Preference Order Tool">
+
+    <title>CSAB Preference Order Tool</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="top-header">
+
+    <div class="header-content">
+
+        <div>
+            <h1>CSAB Preference Order Tool</h1>
+            <p>
+                Create, organize and save your college and branch preferences
+            </p>
+        </div>
+
+        <button id="themeToggle"
+                class="theme-btn"
+                title="Toggle dark mode">
+            🌙
+        </button>
+
+    </div>
+
+</header>
+
+
+<main class="container">
+
+    <!-- Statistics -->
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <span class="stat-number" id="collegeCount">0</span>
+            <span class="stat-label">Colleges</span>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-number" id="branchCount">0</span>
+            <span class="stat-label">Branches</span>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-number" id="preferenceCount">0</span>
+            <span class="stat-label">My Preferences</span>
+        </div>
+
+    </section>
+
+
+    <!-- Search and Filters -->
+
+    <section class="control-panel">
+
+        <div class="input-group">
+
+            <label for="searchInput">
+                Search College or Branch
+            </label>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Example: NIT Trichy, CSE, Electronics..."
+            >
+
+        </div>
+
+
+        <div class="input-group">
+
+            <label for="typeFilter">
+                Institute Type
+            </label>
+
+            <select id="typeFilter">
+
+                <option value="all">
+                    All Types
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="input-group">
+
+            <label for="stateFilter">
+                State
+            </label>
+
+            <select id="stateFilter">
+
+                <option value="all">
+                    All States
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <button
+            id="clearFilters"
+            class="secondary-btn">
+
+            Clear Filters
+
+        </button>
+
+    </section>
+
+
+    <!-- Action Buttons -->
+
+    <section class="action-panel">
+
+        <button
+            id="saveBtn"
+            class="primary-btn">
+
+            💾 Save Preferences
+
+        </button>
+
+
+        <button
+            id="exportCsvBtn"
+            class="primary-btn">
+
+            📊 Export CSV
+
+        </button>
+
+
+        <button
+            id="exportJsonBtn"
+            class="primary-btn">
+
+            📋 Export JSON
+
+        </button>
+
+
+        <label
+            class="file-btn">
+
+            📥 Import JSON
+
+            <input
+                type="file"
+                id="importJson"
+                accept=".json"
+                hidden>
+
+        </label>
+
+
+        <button
+            id="clearPreferences"
+            class="danger-btn">
+
+            🗑 Clear All
+
+        </button>
+
+    </section>
+
+
+    <!-- Main Content -->
+
+    <section class="workspace">
+
+
+        <!-- College List -->
+
+        <div class="college-section">
+
+            <div class="section-header">
+
+                <h2>
+                    Available Colleges & Branches
+                </h2>
+
+                <span id="resultCount">
+                    0 results
+                </span>
+
+            </div>
+
+
+            <div
+                id="collegeList"
+                class="college-list">
+
+                <div class="loading">
+                    Loading colleges...
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Preference List -->
+
+        <div class="preference-section">
+
+            <div class="section-header">
+
+                <h2>
+                    My Preference Order
+                </h2>
+
+                <span>
+                    Drag ↕ to reorder
+                </span>
+
+            </div>
+
+
+            <div
+                id="preferenceList"
+                class="preference-list">
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">
+                        📋
+                    </div>
+
+                    <h3>
+                        No preferences added
+                    </h3>
+
+                    <p>
+                        Add colleges and branches from the left side.
+                        You can drag them to change their order.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- Toast Notification -->
+
+<div
+    id="toast"
+    class="toast">
+
+    Saved successfully!
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
